@@ -1,2 +1,2 @@
-- [API docs]()
-  - Logs
+- [API docs](https://github.com/eensymachines-in/luminapi/wiki/api-docs)
+  - [Logs](https://github.com/eensymachines-in/luminapi/wiki/api-logs)
