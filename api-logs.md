@@ -1,5 +1,5 @@
 
-Logs are important part of device __diagnostics__ The device when running generates (locally) a ton of log entries with `criticality` and `timestamp`. Such a log dump when sent to the cloud can be sliced/diced to get fair idea of the device-working on the ground. Logs can be visible to the user and also the admin. API expects the log dump to be in a certain format, also in valid JSON datashape.
+Logs are important part of device __diagnostics__ The device when running generates (locally) a ton of log entries with `criticality` and `timestamp`. Such a log dump when sent to the cloud can be sliced/diced to get fair idea of the device-working on the ground. Logs can be visible to the user and also the admin. API expects the log dump to be in a certain format, also in valid JSON datashape. We cannot afford to have all the logs for all the devices being dumped on the cloud at all times. This would mean we need a mechanism of limiting the logs on the server timely.
 
 ### Posting a dump of device logs on the cloud:
 --------
@@ -48,6 +48,10 @@ Content-Type: application/json
     {"level":"warning","msg":"Relayboard server: quitting...","time":"2021-05-16T09:08:18+05:30"}]
 }
 ```
+
+#### Missing device serial:
+____
+
 
 ### Getting the logs of certain devices 
 ---------
