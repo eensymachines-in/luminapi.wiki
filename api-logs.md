@@ -11,7 +11,8 @@ Here below you can post a new dump of logs to the server in a single request. Al
 - Device log file on the ground is cleared once the logs are posted 
 
 ```
-POST http://localhost/api/v1/logs/000000007920365b HTTP/1.1
+<!-- notice how the serial of the device is a part of the data payload -->
+POST http://localhost/api/v1/logs HTTP/1.1
 Content-Type: application/json
 
 {
