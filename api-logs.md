@@ -61,6 +61,31 @@ ___
 
 _Posting_ log dump against random devie serial also results in the same error as above
 
+```
+POST http://localhost/api/v1/logs HTTP/1.1
+Content-Type: application/json
+
+{
+    "serial":"000000007920365y",
+    ...
+}
+```
+
+```
+HTTP/1.1 404 Not Found
+Server: nginx
+Date: Sat, 22 May 2021 13:58:59 GMT
+Content-Type: application/json
+Content-Length: 72
+Connection: close
+Access-Control-Allow-Headers: *
+Access-Control-Allow-Methods: *
+Access-Control-Allow-Origin: *
+
+{
+  "message": "Device you are looking for is not registered\n6b23163132eb"
+}
+```
 
 ### Getting the logs of certain devices 
 ---------
