@@ -9,6 +9,7 @@ Here below you can post a new dump of logs to the server in a single request. Al
 
 - Device log push is automated, scheduled to be done every 15 mins
 - Device log file on the ground is cleared once the logs are posted 
+- Log datashape is freestyle JSON, all the valid JSON datatypes are allowed in as log content, keys though will be strictly `string`
 
 ```
 <!-- notice how the serial of the device is a part of the data payload -->
@@ -51,6 +52,14 @@ Content-Type: application/json
 
 #### Missing device serial:
 ____
+
+Serial of the device when _posting_ the log dump is part of the payload, missing the device serial will result in an error since logs can be dumped only against registered devices
+
+
+#### Device is not yet registered:
+___
+
+_Posting_ log dump against random devie serial also results in the same error as above
 
 
 ### Getting the logs of certain devices 
