@@ -1,7 +1,14 @@
 
+#### Editing the schedules:
+----------
+One or more schedules on each of the devices can be edited and then synced back on the device. 
+Schedules on any device are of 2 types
+
+1. *Primary* : These are the ones that are applied across all the nodes. Cannot change the node selection here. Only one schedule per device of this type. When calculating conflicts this cannot be invalidated.
+2. *Exceptions*: These are additional ones that are applied atop Primary ones. Can have conflicts, can be mutiple on the same device. When calculating conflicts can be invalidated 
+
 #### Getting the data from api 
 ----
-
 `http://localhost/schedules/000000007920365b` typical url like this will enforce downloading the device details for given device id 
 `000000007920365b` is the device id we are looking for.
 
