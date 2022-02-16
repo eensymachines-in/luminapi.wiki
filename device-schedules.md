@@ -7,6 +7,8 @@ Schedules on any device are of 2 types
 1. *Primary* : These are the ones that are applied across all the nodes. Cannot change the node selection here. Only one schedule per device of this type. When calculating conflicts this cannot be invalidated.
 2. *Exceptions*: These are additional ones that are applied atop Primary ones. Can have conflicts, can be mutiple on the same device. When calculating conflicts can be invalidated 
 
+2 or more schedules can either co-exists or conflict. Algorithm to know if they conflict comes from the server side code. But if conflicting the schedules are not applied on the device.
+
 #### Getting the data from api 
 ----
 `http://localhost/schedules/000000007920365b` typical url like this will enforce downloading the device details for given device id 
