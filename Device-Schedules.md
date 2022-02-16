@@ -12,7 +12,7 @@ Schedules on any device are of 2 types
 #### Getting the data from api 
 ----
 `http://localhost/schedules/000000007920365b` typical url like this will enforce downloading the device details for given device id 
-`000000007920365b` is the device id we are looking for.
+`000000007920365b` is the device id we are looking for. `$routeParams.serial` is used to indicate the details of the device being downloaded. -stores away the downloaded data model on the `$scope.dd` This downloaded data model would be then extended to make it compatible as the viewmodel.
 
 ```js
 srvRefactor($scope).get_object_from_api(function() {
@@ -22,8 +22,7 @@ srvRefactor($scope).get_object_from_api(function() {
 }, "dd")
 ```
 
-`$routeParams.serial` is used to indicate the details of the device being downloaded. -stores away the downloaded data model on the `$scope.dd`
-This downloaded data model would be then extended to make it compatible as the viewmodel.
+
 
 Above changes on `$scope.dd` are watched and then device details `dd` is downloaded it would slap (extend) more functionalit on it. `.submit` is when the client would want to patch the changes on the schedules back to the API.
 ```js
