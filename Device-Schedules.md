@@ -1,13 +1,14 @@
-
+> This piece of documentation is for developers of the web
+> 
 #### Editing the schedules:
 ----------
 One or more schedules on each of the devices can be edited and then synced back on the device. 
 Schedules on any device are of 2 types
 
-1. *Primary* : These are the ones that are applied across all the nodes. Cannot change the node selection here. Only one schedule per device of this type. When calculating conflicts this cannot be invalidated.
-2. *Exceptions*: These are additional ones that are applied atop Primary ones. Can have conflicts, can be mutiple on the same device. When calculating conflicts can be invalidated 
+1. *Primary* : These are the ones that are applied across all the nodes. Cannot change the node selection here. Only one schedule per device of this type. When calculating conflicts this cannot be invalidated. A set of schedules has atleast one Primary schedule.
+2. *Exceptions*: These are additional ones that are applied atop Primary ones. Can have conflicts, can be mutiple on the same device. When calculating conflicts can be invalidated. A set of schedules can have multiple or no exceptional schedules. 
 
-2 or more schedules can either co-exists or conflict. Algorithm to know if they conflict comes from the server side code. But if conflicting the schedules are not applied on the device.
+When editing a primary schedule user can change only the time of operation while the nodes remain disabled for selection. This is cause when on primary schedule all the nodes are to be applied on. Exceptional schedules on the other hand can be changed for the nodes as well as the time of operation.
 
 #### Getting the data from api 
 ----
@@ -21,8 +22,6 @@ srvRefactor($scope).get_object_from_api(function() {
     console.error("Failed to get device schedules");
 }, "dd")
 ```
-
-
 
 Above changes on `$scope.dd` are watched and then device details `dd` is downloaded it would slap (extend) more functionalit on it. `.submit` is when the client would want to patch the changes on the schedules back to the API.
 ```js
