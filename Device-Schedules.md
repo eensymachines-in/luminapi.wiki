@@ -15,9 +15,20 @@ When editing a primary schedule user can change only the time of operation while
 `http://localhost/schedules/000000007920365b` typical url like this will enforce downloading the device details for given device id 
 `000000007920365b` is the device id we are looking for. `$routeParams.serial` is used to indicate the details of the device being downloaded. -stores away the downloaded data model on the `$scope.dd` This downloaded data model would be then extended to make it compatible as the viewmodel.
 
+```html
+<div class="card-body" device-details>
+    ...
+</div>
+```
+device details has 2 responsibilities
+
+1. Downloading the device details from the uri id of the device
+2. Submit function implementation for patching the modfied device details on the server
+
+
 ```js
 srvRefactor($scope).get_object_from_api(function() {
-    return srvApi.get_device_schedules($routeParams.serial)
+    return srvApi.get_device_schedules($routeParams.serial
 }, function() {
     console.error("Failed to get device schedules");
 }, "dd")
